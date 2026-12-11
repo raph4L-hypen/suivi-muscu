@@ -288,6 +288,48 @@
   .sport-imgbox .prev { width: 110px; height: 110px; border-radius: 18px; background: #fff center/contain no-repeat; box-shadow: 0 0 0 1px rgba(255,255,255,.1); }
   .sport-imgbox .prev.empty { background: rgba(255,255,255,.05); display: flex; align-items: center; justify-content: center; color: var(--sport-mute); font-size: 12px; text-align: center; padding: 8px; }
   .sport-imgbox .sport-btn { margin-bottom: 8px; }
+  /* =================== v3 : déroulé, variantes, progrès par exercice =================== */
+  #sport-runplan { z-index: 65; padding-top: 18px; }
+  .sport-planbtn { width: 40px; height: 40px; border-radius: 50%; background: var(--sport-card2); color: var(--sport-accent); font-size: 18px; font-weight: 800; margin-right: 8px; box-shadow: inset 0 0 0 1px rgba(57,255,142,.3); }
+  .sport-plan { margin: 10px 0; }
+  .sport-planitem { background: rgba(22, 25, 30, .8); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 8px; margin-bottom: 8px; }
+  .sport-planitem .row1 { display: grid; grid-template-columns: 26px 1fr auto; gap: 8px; align-items: center; }
+  .sport-planitem .num { width: 26px; height: 26px; border-radius: 50%; background: var(--sport-card2); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+  .sport-planitem.cur { border-color: rgba(57,255,142,.55); box-shadow: 0 0 0 1px rgba(57,255,142,.25), 0 0 18px rgba(57,255,142,.15); }
+  .sport-planitem.cur .num { background: var(--sport-accent); color: #04140a; }
+  .sport-planitem.done { opacity: .55; }
+  .sport-planitem.done .num { background: var(--sport-accent-dim); color: var(--sport-accent); }
+  .sport-planitem .name { display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: center; text-align: left; min-width: 0; }
+  .sport-planitem .name b { display: block; font-size: 15px; }
+  .sport-planitem .name .sport-mute { display: block; }
+  .sport-planitem .sport-thumb { width: 46px; height: 46px; border-radius: 12px; }
+  .sport-planitem .tag { display: inline-block; margin-top: 3px; font-size: 11px; font-weight: 800; color: var(--sport-accent); text-transform: uppercase; letter-spacing: .5px; }
+  .sport-planitem .sport-icons { display: flex; gap: 4px; }
+  .sport-planitem .sport-icons button:disabled { opacity: .25; }
+  .sport-planitem > .sport-chip { margin: 8px 0 0 34px; }
+  .sport-planitem .detail { display: grid; grid-template-columns: 110px 1fr; gap: 10px; margin-top: 10px; align-items: start; }
+  .sport-planitem .detail img { width: 110px; border-radius: 10px; background: #fff; }
+  .sport-planitem .detail p { margin: 6px 0 0; font-size: 13px; }
+  .sport-addexo select { margin-top: 4px; }
+  .sport-next { display: grid !important; grid-template-columns: 52px 1fr; gap: 4px 12px; align-items: center; width: 100%; text-align: left; border: 1px dashed rgba(57,255,142,.4) !important; }
+  .sport-next .sport-thumb { width: 52px; height: 52px; border-radius: 13px; grid-row: span 3; }
+  .sport-next > .sport-mute:first-child { grid-column: 1 / -1; font-weight: 700; color: var(--sport-accent); text-transform: uppercase; letter-spacing: .5px; font-size: 11px; }
+  .sport-varbtn { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px; margin-top: 8px; border-radius: 14px; background: var(--sport-card2); }
+  .sport-varbtn b { display: block; font-size: 15px; margin-bottom: 2px; }
+  .sport-varbtn .sport-mute { display: block; }
+  .sport-exprog { display: grid !important; grid-template-columns: 52px 1fr 86px; gap: 10px; align-items: center; width: 100%; text-align: left; padding: 10px; }
+  .sport-exprog .sport-thumb { width: 52px; height: 52px; border-radius: 13px; }
+  .sport-exprog .mid { min-width: 0; }
+  .sport-exprog .mid b { display: block; font-size: 15px; }
+  .sport-exprog .mid .sport-mute { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sport-exprog .val { display: block; font-weight: 800; font-size: 16px; margin-top: 2px; }
+  .sport-exprog small { font-size: 12px; font-weight: 700; }
+  .sport-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+  .sport-kpis > div { background: rgba(22, 25, 30, .8); border: 1px solid rgba(255,255,255,.06); border-radius: 16px; padding: 10px; text-align: center; }
+  .sport-kpis b { display: block; font-size: 20px; margin-top: 4px; }
+  .sport-hist { display: block !important; width: 100%; text-align: left; }
+  .sport-linkbtn { color: var(--sport-accent); font-weight: 700; font-size: 13px; }
+  .sport-moreset { margin-top: 10px; border: 1px dashed rgba(57,255,142,.45); color: var(--sport-accent); }
 </style>
 
 </head>
@@ -323,6 +365,7 @@
 
     <div id="sport-sheet" class="sport-overlay hidden"></div>
     <div id="sport-run" class="sport-overlay hidden"></div>
+    <div id="sport-runplan" class="sport-overlay hidden"></div>
     <div id="sport-launch" class="hidden"></div>
     <div id="sport-clock" class="hidden">00:00</div>
     <div id="sport-toast"></div>
@@ -467,6 +510,7 @@
     lombaires: 'Lombaires', fessiers: 'Fessiers', quadriceps: 'Quadriceps', ischios: 'Ischios', adducteurs: 'Adducteurs', mollets: 'Mollets'
   };
   const splitM = s => String(s || '').split(',').map(x => x.trim()).filter(Boolean);
+  const gk = s => String(s || '').trim().toLowerCase();  // clé de comparaison (séance, variante)
   const GROUPS = [['Pectoraux', ['pectoraux']], ['Dos', ['dorsaux', 'trapezes', 'lombaires']], ['Épaules', ['epaules', 'deltoides_post']],
     ['Bras', ['biceps', 'triceps', 'avant_bras']], ['Jambes', ['quadriceps', 'ischios', 'fessiers', 'adducteurs', 'mollets']], ['Abdos', ['abdos', 'obliques']]];
   const groupOf = e => { const m = splitM(e.muscles)[0]; const g = GROUPS.find(x => x[1].includes(m)); return g ? g[0] : 'Autres'; };
@@ -503,11 +547,23 @@
     D.exercices.forEach(e => exByName[e.nom] = e);
     const progs = D.programmes.slice().sort((a, b) => num(a.ordre) - num(b.ordre)).map(p => ({
       ...p,
+      seance: String(p.thematique || p.nom || '').trim() || 'Séance',
+      variante: String(p.nom || '').trim() || 'Classique',
       exos: D.programmeExercices.filter(r => r.programme_id === p.id).sort((a, b) => num(a.ordre) - num(b.ordre))
     }));
+    // Une séance (ex. Pecs + Triceps) regroupe ses variantes (ex. Classique, DC rapide…)
+    const groups = [];
+    progs.forEach(p => {
+      let g = groups.find(x => x.key === gk(p.seance));
+      if (!g) { g = { key: gk(p.seance), nom: p.seance, ordre: num(p.ordre), variants: [] }; groups.push(g); }
+      g.variants.push(p); g.ordre = Math.min(g.ordre, num(p.ordre));
+    });
+    // ordre -1 = séance hors rotation GO (accessible via « Choisir ma séance »), rangée à la fin
+    groups.forEach(g => { g.hors = g.ordre < 0; });
+    groups.sort((a, b) => (a.hors - b.hors) || (a.ordre - b.ordre));
     const seriesBy = {};
     D.series.forEach(s => (seriesBy[s.seance_id] = seriesBy[s.seance_id] || []).push(s));
-    const seances = D.seances.map(s => {
+    const seances = D.seances.filter(s => s.id).map(s => {
       const exos = [];
       (seriesBy[s.id] || []).forEach(r => {
         let ex = exos.find(e => e.nom === r.exercice);
@@ -515,9 +571,11 @@
         ex.series.push({ reps: num(r.reps), poids: num(r.poids), ua: num(r.ua) });
         ex.ua += num(r.ua);
       });
-      return { ...s, ua_totale: num(s.ua_totale), note: num(s.note), duree_min: num(s.duree_min), exos };
+      const pr = progs.find(p => p.id === s.programme_id);
+      return { ...s, thematique: pr ? pr.seance : String(s.thematique || '').trim(), variante: pr ? pr.variante : '',
+        ua_totale: num(s.ua_totale), note: num(s.note), duree_min: num(s.duree_min), exos };
     }).sort((a, b) => new Date(b.date) - new Date(a.date));
-    X = { exByName, progs, seances };
+    X = { exByName, progs, seances, groups };
   }
 
   /** Historique d'un exercice (du plus ancien au plus récent) */
@@ -548,12 +606,94 @@
     const same = series.every(s => s.reps === series[0].reps && s.poids === series[0].poids);
     return same ? `${series.length}×${series[0].reps} @ ${fmtKg(series[0].poids)} kg` : series.map(s => `${s.reps}×${fmtKg(s.poids)}`).join(' · ');
   }
+  /** Rotation du bouton GO : séance suivante, dans la variante faite la dernière fois. */
   function nextProgramme() {
-    if (!X.progs.length) return null;
-    const last = X.seances[0];
-    if (!last) return X.progs[0];
-    const i = X.progs.findIndex(p => p.id === last.programme_id);
-    return X.progs[(i + 1) % X.progs.length];
+    const rot = X.groups.filter(g => !g.hors);
+    if (!rot.length) return X.groups[0] ? variantFor(X.groups[0]) : null;
+    const last = X.seances.find(s => rot.some(g => g.key === gk(s.thematique)));
+    let gi = 0;
+    if (last) gi = (rot.findIndex(g => g.key === gk(last.thematique)) + 1) % rot.length;
+    return variantFor(rot[gi]);
+  }
+  function variantFor(g) {
+    const s = X.seances.find(x => g.variants.some(v => v.id === x.programme_id));
+    return (s && g.variants.find(v => v.id === s.programme_id)) || g.variants[0];
+  }
+  const groupOfProg = p => X.groups.find(g => g.variants.some(v => v.id === p.id));
+  const findPe = nom => { for (const p of X.progs) { const e = p.exos.find(x => x.exercice === nom); if (e) return e; } return null; };
+
+  /* ---------- Progrès par exercice ---------- */
+  let exoFilter = 'Tous';
+  function exoStats(nom) {
+    const h = exoHistory(nom), info = X.exByName[nom] || {};
+    const pdc = info.type_charge === 'poids_du_corps';
+    const hold = /maintien|suspension|planche/i.test(nom);
+    const noLoad = h.every(x => x.series.every(s => !num(s.poids)));
+    const mode = hold ? 'hold' : noLoad ? 'reps' : 'rm';
+    const val = x => mode === 'rm' ? Math.max(...x.series.map(s => (num(s.poids) + (pdc ? bodyweight() : 0)) * (1 + num(s.reps) / 30)))
+      : Math.max(...x.series.map(s => num(s.reps)));
+    const pts = h.map(x => ({ y: Math.round(val(x) * 10) / 10, label: dateCourt(x.seance.date) }));
+    return {
+      nom, h, pts, mode, unit: mode === 'rm' ? 'kg' : mode === 'hold' ? 's' : 'reps',
+      label: mode === 'rm' ? '1RM estimé' : mode === 'hold' ? 'Temps max' : 'Reps max',
+      first: pts[0], last: pts[pts.length - 1], prev: pts.length > 1 ? pts[pts.length - 2] : null,
+      best: pts.length ? Math.max(...pts.map(p => p.y)) : 0,
+      maxKg: Math.max(0, ...h.flatMap(x => x.series.map(s => num(s.poids))))
+    };
+  }
+  function exoProgressSection() {
+    const noms = [...new Set(X.seances.flatMap(s => s.exos.map(e => e.nom)))];
+    let h = `<h2>Progrès par exercice</h2>`;
+    if (!noms.length) return h + `<div class="sport-card sport-empty">Tes progrès apparaîtront ici après ta première séance.</div>`;
+    const stats = noms.map(exoStats).filter(s => s.h.length);
+    const gOf = nom => groupOf(X.exByName[nom] || { muscles: '' });
+    const present = new Set(stats.map(s => gOf(s.nom)));
+    const chips = ['Tous', ...GROUPS.map(g => g[0]).filter(g => present.has(g)), ...(present.has('Autres') ? ['Autres'] : [])];
+    if (!chips.includes(exoFilter)) exoFilter = 'Tous';
+    h += `<p class="sport-sub" style="margin-bottom:8px">Touche un exercice pour voir sa courbe et son historique.</p>
+      <div class="sport-row sport-wrap" style="margin-bottom:6px">${chips.map(g => `<button class="sport-chip ${g === exoFilter ? 'on' : ''}" data-exf="${esc(g)}">${esc(g)}</button>`).join('')}</div>`;
+    stats.filter(s => exoFilter === 'Tous' || gOf(s.nom) === exoFilter).forEach((s, i) => {
+      const d = s.prev ? pct(s.last.y, s.prev.y) : null, lh = s.h[s.h.length - 1];
+      h += `<button class="sport-card sport-exprog" data-exo="${esc(s.nom)}">${thumb([s.nom])}<span class="mid"><b>${esc(s.nom)}</b>
+        <span class="sport-mute">${dateFr(lh.seance.date)} · ${esc(seriesSummary(lh.series))}</span>
+        <span class="val">${fmtKg(s.last.y)} ${s.unit} <small class="sport-mute">${s.label}</small>
+        ${d === null ? '<small class="sport-mute">· 1re fois</small>' : `<small class="${d > 0 ? 'up' : d < 0 ? 'down' : 'flat'}">${d > 0 ? '▲' : d < 0 ? '▼' : '='} ${Math.abs(d)} %</small>`}</span></span>
+        <span>${lineChart(s.pts, { small: true, w: 86, h: 40, id: 'sp' + i })}</span></button>`;
+    });
+    return h;
+  }
+  function openExo(nom) {
+    const s = exoStats(nom), info = X.exByName[nom] || {};
+    if (!s.h.length) return toast('Pas encore d\'historique pour ' + nom);
+    const dTot = s.h.length > 1 ? pct(s.last.y, s.first.y) : null;
+    const ua = s.h.map(x => ({ y: x.ua, label: dateCourt(x.seance.date) }));
+    const kg = s.h.map(x => ({ y: Math.max(...x.series.map(r => r.poids)), label: dateCourt(x.seance.date) }));
+    const bestUA = Math.max(...ua.map(p => p.y));
+    const pe = findPe(nom), lh = s.h[s.h.length - 1];
+    let tip = '';
+    if (pe && s.mode === 'rm' && lh.series.length && lh.series.every(r => r.reps >= num(pe.reps))) tip = `⬆️ Toutes tes séries ont atteint ${pe.reps} reps la dernière fois : ajoute 2,5 kg.`;
+    else if (s.prev && s.last.y < s.prev.y) tip = `↘️ En baisse par rapport à la séance d'avant : vise au moins ${fmtKg(s.prev.y)} ${s.unit} la prochaine fois.`;
+    else if (s.prev) tip = '🔥 En progression : continue comme ça.';
+    let h = `<button class="sport-back" data-close>‹ Retour</button><h1>${esc(nom)}</h1>
+      <div class="sport-row sport-wrap">${splitM(info.muscles).map(m => `<span class="sport-chip red">${esc(MUSCLES[m] || m)}</span>`).join('')}</div>
+      <div class="sport-kpis"><div><span class="sport-mute">${s.label}</span><b>${fmtKg(s.last.y)} ${s.unit}</b></div>
+        <div><span class="sport-mute">Depuis le début</span><b class="${dTot == null ? 'flat' : dTot >= 0 ? 'up' : 'down'}">${dTot == null ? '—' : (dTot >= 0 ? '+' : '') + dTot + ' %'}</b></div>
+        <div><span class="sport-mute">Séances</span><b>${s.h.length}</b></div></div>
+      ${tip ? `<div class="sport-card">${tip}</div>` : ''}
+      <div class="sport-card"><h3>${s.label} (${s.unit})</h3>${lineChart(s.pts, { id: 'exd1', unit: s.unit })}</div>`;
+    if (s.mode === 'rm') h += `<div class="sport-card"><h3>Charge max (kg)</h3>${lineChart(kg, { id: 'exd2', unit: 'kg' })}</div>`;
+    h += `<div class="sport-card"><h3>Volume (UA)</h3>${lineChart(ua, { id: 'exd3' })}</div>
+      <div class="sport-card"><h3>Records</h3>
+        <div class="sport-row sport-between" style="margin:6px 0"><span>Meilleur ${s.label.toLowerCase()}</span><b>${fmtKg(s.best)} ${s.unit}</b></div>
+        ${s.mode === 'rm' ? `<div class="sport-row sport-between" style="margin:6px 0"><span>Charge la plus lourde</span><b>${fmtKg(s.maxKg)} kg</b></div>` : ''}
+        <div class="sport-row sport-between" style="margin:6px 0"><span>Plus gros volume</span><b>${fmt(bestUA)} UA</b></div></div>
+      <h2>Historique</h2>`;
+    s.h.slice().reverse().forEach(x => {
+      h += `<button class="sport-card sport-hist" data-seance="${esc(x.seance.id)}"><div class="sport-row sport-between"><b>${dateFr(x.seance.date)}</b>
+        <span class="sport-mute">${esc(x.seance.thematique || '')}${x.seance.variante && gk(x.seance.variante) !== gk(x.seance.thematique) ? ' · ' + esc(x.seance.variante) : ''}</span></div>
+        <div style="margin-top:4px">${x.series.map(r => `${r.reps}×${fmtKg(r.poids)}`).join(' · ')}</div><div class="sport-mute">${fmt(x.ua)} UA ›</div></button>`;
+    });
+    openSheet(h);
   }
 
   /* ---------- Schéma musculaire (face + dos) ---------- */
@@ -611,7 +751,7 @@
       if (!opts.small || hl) s += `<circle cx="${x(i)}" cy="${y(p.y)}" r="${hl ? 5 : 3.5}" fill="${hl ? '#fff' : '#2fd77a'}" stroke="#0e1014" stroke-width="2"/>`;
     });
     if (!opts.small) {
-      s += `<text x="${P}" y="14" fill="#8b93a3" font-size="9">max ${fmt(max)} UA</text>`;
+      s += `<text x="${P}" y="14" fill="#8b93a3" font-size="9">max ${opts.unit ? fmtKg(max) + ' ' + opts.unit : fmt(max) + ' UA'}</text>`;
       const step = Math.ceil(points.length / 6);
       points.forEach((p, i) => { if (i % step === 0 || i === points.length - 1) s += `<text x="${x(i)}" y="${H - 6}" fill="#8b93a3" font-size="9" text-anchor="middle">${esc(p.label)}</text>`; });
     }
@@ -701,7 +841,8 @@
 
     let h = `<h1>Suivi muscu</h1><p class="sport-sub">${new Date().toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })}</p>`;
     h += `<div class="sport-card" id="sport-weekbox"></div>`;
-    h += `<div class="sport-card"><div class="sport-row sport-between"><h3>Progression (UA par séance)</h3></div>`
+    h += exoProgressSection();
+    h += `<h2>Par séance</h2><div class="sport-card"><div class="sport-row sport-between"><h3>Volume par séance (UA)</h3></div>`
       + `<div class="sport-row sport-wrap" style="margin-bottom:6px">${['Toutes', ...themes].map(t => `<button class="sport-chip ${t === homeFilter ? 'on' : ''}" data-filter="${esc(t)}">${esc(t)}</button>`).join('')}</div>`
       + lineChart(pts, { id: 'home' }) + `</div>`;
 
@@ -713,7 +854,7 @@
       const nc = s.note >= 7 ? 'n-good' : s.note >= 5 ? 'n-mid' : 'n-bad';
       h += `<button class="sport-card sport-seance" data-seance="${esc(s.id)}"><div>
         <div class="sport-row sport-between"><span class="sport-mute">${dateFr(s.date)} · ${s.duree_min} min</span><span class="sport-note ${nc}">${s.note}/10</span></div>
-        <div class="t">${esc(s.thematique || 'Séance')}</div>
+        <div class="t">${esc(s.thematique || 'Séance')}${s.variante && gk(s.variante) !== gk(s.thematique) ? ` <span class="sport-mute" style="font-weight:600">· ${esc(s.variante)}</span>` : ''}</div>
         <div class="sport-row" style="margin:6px 0"><span class="sport-big" style="font-size:20px">${fmt(s.ua_totale)} UA</span>
           ${d === null ? '' : `<span class="${d >= 0 ? 'up' : 'down'}" style="font-weight:700">${d >= 0 ? '▲' : '▼'} ${Math.abs(d)} %</span>`}</div>
         <div class="sport-mute">${s.exos.map(e => esc(e.nom)).join(', ')}</div></div>${thumb(s.exos.map(e => e.nom))}</button>`;
@@ -765,7 +906,7 @@
       const hist = exoHistory(e.nom);
       const idx = hist.findIndex(x => x.seance.id === s.id);
       const cls = trendClass(e.ua, prev && prev.ua);
-      h += `<div class="sport-card"><h3>${esc(e.nom)}</h3>
+      h += `<div class="sport-card"><div class="sport-row sport-between"><h3 style="margin:0">${esc(e.nom)}</h3><button class="sport-linkbtn" data-exo="${esc(e.nom)}">Progression ›</button></div>
         <table class="sport-ua"><tr><th>Série</th><th>Reps</th><th>Poids (kg)</th><th>UA</th></tr>
         ${e.series.map((r, i) => `<tr><td>${i + 1}</td><td>${r.reps}</td><td>${fmtKg(r.poids)}</td><td>${fmt(r.ua)}</td></tr>`).join('')}
         <tr class="total"><td colspan="3" style="text-align:left">Total</td><td class="${cls}">${fmt(e.ua)}</td></tr></table>
@@ -810,22 +951,146 @@
       h += `<div class="sport-card sport-empty">Crée d'abord une séance dans l'onglet Programme.</div>`;
     } else {
       h += `<div class="sport-go-wrap"><button class="sport-go" id="sport-go">GO</button>
-        <div class="sport-today"><div class="sport-big">${esc(p.nom)}</div>
-        <div class="sport-mute">${p.type === 'longue' ? 'Longue · 1h15–1h35' : 'Rapide · ≈45 min'} · ${p.exos.length} exercices</div></div>
+        <div class="sport-today"><div class="sport-big">${esc(p.seance)}</div>
+        ${gk(p.variante) !== gk(p.seance) ? `<div style="font-weight:700;margin:2px 0">${esc(p.variante)}</div>` : ''}
+        <div class="sport-mute">${p.type === 'longue' ? 'Longue · 1h15–1h35' : 'Rapide · ≈45 min'} · ${p.exos.length} exercices</div>
+        <div class="sport-mute" style="margin-top:6px">GO affiche le déroulé · le chrono démarre au lancement</div></div>
         <button class="sport-choose" id="sport-pick">Choisir ma séance</button></div>`;
     }
     el.innerHTML = h;
   }
 
   function openPicker() {
-    let h = `<button class="sport-back" data-close>‹ Retour</button><h1>Choisir ma séance</h1><p class="sport-sub">Reps et poids pré-remplis avec ta dernière fois.</p>`;
-    X.progs.forEach(p => {
-      h += `<button class="sport-card sport-seance" data-start="${esc(p.id)}" style="display:block!important">
-        <div class="sport-row sport-between"><span class="t">${esc(p.nom)}</span><span class="sport-badge">${p.type === 'longue' ? 'Longue' : 'Rapide'}</span></div>
-        ${p.exos.map(e => { const l = lastPerf(e.exercice); return `<div class="sport-row sport-between" style="margin-top:6px"><span>${esc(e.exercice)}</span><span class="sport-mute">${l ? seriesSummary(l.series) : `${e.series}×${e.reps} @ ${fmtKg(num(e.poids))} kg`}</span></div>`; }).join('')}
-        ${strip(p.exos.map(e => e.exercice))}</button>`;
+    let h = `<button class="sport-back" data-close>‹ Retour</button><h1>Choisir ma séance</h1><p class="sport-sub">Choisis une séance et sa variante : tu verras le déroulé complet avant de lancer le chrono.</p>`;
+    X.groups.forEach(g => {
+      h += `<div class="sport-card"><div class="sport-row sport-between"><span style="font-weight:800;font-size:18px">${esc(g.nom)}</span><span class="sport-badge">${g.variants.length} variante${g.variants.length > 1 ? 's' : ''}</span></div>`;
+      g.variants.forEach(p => {
+        h += `<button class="sport-varbtn" data-plan="${esc(p.id)}"><span><b>${esc(p.variante)}</b><span class="sport-mute">${p.exos.map(e => esc(e.exercice)).join(' · ')}</span></span><span class="sport-badge">${p.type === 'longue' ? 'Longue' : 'Rapide'} ›</span></button>`;
+      });
+      h += `</div>`;
     });
     openSheet(h);
+  }
+
+  /* ---------- Déroulé de la séance (avant le chrono, et pendant via ☰) ---------- */
+  let plan = null, planOpen = {}, runPlanOpen = {};
+  const defRepos = () => num(D.reglages.repos_defaut) || 90;
+  function planItem(pe) { return { exercice: pe.exercice, series: num(pe.series) || 3, reps: num(pe.reps) || 10, poids: num(pe.poids), repos_s: num(pe.repos_s) || defRepos() }; }
+  function newItem(nom) { const pe = findPe(nom); return planItem(pe || { exercice: nom, series: 3, reps: 10, poids: 0, repos_s: defRepos() }); }
+  function openPlan(progId) {
+    const p = X.progs.find(x => x.id === progId); if (!p) return;
+    plan = { id: p.id, exos: p.exos.map(planItem), orig: p.exos.map(e => e.exercice).join('|') }; planOpen = {};
+    renderPlan();
+  }
+  function planTarget(e) {
+    const l = lastPerf(e.exercice);
+    return (l ? seriesSummary(l.series) : `${e.series}×${e.reps}${num(e.poids) ? ` @ ${fmtKg(num(e.poids))} kg` : ''}`) + ` · repos ${mmss(e.repos_s * 1000)}`;
+  }
+  function addExoSelect(used, mode) {
+    return `<div class="sport-addexo"><select data-addsel="${mode}"><option value="">+ Ajouter un exercice…</option>${D.exercices.filter(e => !used.includes(e.nom))
+      .sort((a, b) => a.nom.localeCompare(b.nom)).map(e => `<option value="${esc(e.nom)}">${esc(e.nom)}</option>`).join('')}</select></div>`;
+  }
+  /** Liste du déroulé. o.mode = 'pre' (avant lancement) ou 'run' (pendant). En 'run', seuls les exercices à partir de o.first bougent. */
+  function planList(list, o) {
+    const open = o.mode === 'pre' ? planOpen : runPlanOpen, first = o.first || 0;
+    return `<div class="sport-plan">${list.map((e, i) => {
+      const nom = e.exercice || e.nom, info = X.exByName[nom] || {}, last = lastPerf(nom);
+      const st = o.status ? o.status(i) : 'todo', movable = i >= first;
+      const sub = o.mode === 'run' ? seriesSummary(e.series) + ` · repos ${mmss(e.repos * 1000)}` : planTarget(e);
+      return `<div class="sport-planitem ${st}"><div class="row1"><span class="num">${st === 'done' ? '✓' : i + 1}</span>
+        <button class="name" data-ptog="${o.mode},${i}">${thumb([nom])}<span><b>${esc(nom)}</b><span class="sport-mute">${esc(sub)}</span>${st === 'cur' ? '<span class="tag">● en cours</span>' : ''}</span></button>
+        ${movable ? `<span class="sport-icons"><button data-pmv="${o.mode},${i},-1" ${i <= first ? 'disabled' : ''} aria-label="Monter">↑</button><button data-pmv="${o.mode},${i},1" ${i >= list.length - 1 ? 'disabled' : ''} aria-label="Descendre">↓</button><button data-prmx="${o.mode},${i}" aria-label="Retirer">✕</button></span>` : '<span></span>'}</div>
+        ${o.mode === 'run' && movable && i !== first ? `<button class="sport-chip on" data-pnow="${i}">${o.nowLabel}</button>` : ''}
+        ${open[i] ? `<div class="detail">${info.image_url ? `<img src="${esc(info.image_url)}" alt="">` : '<span></span>'}<div><div class="sport-row sport-wrap">${splitM(info.muscles).map(m => `<span class="sport-chip red">${esc(MUSCLES[m] || m)}</span>`).join('')}</div>
+          ${info.consigne ? `<p class="sport-mute">${esc(info.consigne)}</p>` : ''}<p class="sport-mute">${last ? `Dernière fois (${dateCourt(last.seance.date)}) : ${esc(seriesSummary(last.series))}` : 'Jamais fait'}</p></div></div>` : ''}
+      </div>`;
+    }).join('')}</div>`;
+  }
+  function renderPlan(keep) {
+    const p = X.progs.find(x => x.id === plan.id), g = groupOfProg(p);
+    const sh = $('#sport-sheet'), st = sh.scrollTop;
+    const tot = plan.exos.reduce((a, e) => a + e.series, 0);
+    const min = Math.round(plan.exos.reduce((a, e) => a + e.series * (40 + e.repos_s), 0) / 60);
+    const changed = plan.exos.map(e => e.exercice).join('|') !== plan.orig;
+    let h = `<button class="sport-back" data-close>‹ Retour</button><h1>${esc(p.seance)}</h1><p class="sport-sub">Déroulé de la séance. Touche un exercice pour le détail. Le chrono démarre quand tu lances.</p>`;
+    if (g && g.variants.length > 1) h += `<div class="sport-row sport-wrap">${g.variants.map(v => `<button class="sport-chip ${v.id === p.id ? 'on' : ''}" data-plan="${esc(v.id)}">${esc(v.variante)}</button>`).join('')}</div>`;
+    h += `<div class="sport-row sport-wrap"><span class="sport-chip">${plan.exos.length} exercices</span><span class="sport-chip">${tot} séries</span><span class="sport-chip">≈ ${min} min</span></div>`;
+    h += planList(plan.exos, { mode: 'pre' });
+    h += addExoSelect(plan.exos.map(e => e.exercice), 'plan');
+    if (changed) h += `<button class="sport-btn small" id="sport-plansave" style="margin-top:10px">💾 Garder ces changements pour « ${esc(p.variante)} »</button>`;
+    h += `<div class="sport-fixedcta"><button class="sport-btn primary sport-finish" id="sport-launchplan">▶ Lancer la séance</button></div>`;
+    openSheet(h);
+    if (keep) sh.scrollTop = st;
+  }
+  function planClick(t) {
+    if (t.dataset.plan) { openPlan(t.dataset.plan); return true; }
+    if (!plan) return false;
+    if (t.dataset.ptog && t.dataset.ptog.startsWith('pre,')) { const i = +t.dataset.ptog.split(',')[1]; planOpen[i] = !planOpen[i]; renderPlan(true); return true; }
+    if (t.dataset.pmv && t.dataset.pmv.startsWith('pre,')) {
+      const [, a, d] = t.dataset.pmv.split(','), i = +a, j = i + +d;
+      if (j >= 0 && j < plan.exos.length) { [plan.exos[i], plan.exos[j]] = [plan.exos[j], plan.exos[i]]; planOpen = {}; }
+      renderPlan(true); return true;
+    }
+    if (t.dataset.prmx && t.dataset.prmx.startsWith('pre,')) {
+      if (plan.exos.length > 1) { plan.exos.splice(+t.dataset.prmx.split(',')[1], 1); planOpen = {}; } else toast('Garde au moins un exercice', true);
+      renderPlan(true); return true;
+    }
+    if (t.id === 'sport-launchplan') { startRun(plan.id, plan.exos); return true; }
+    if (t.id === 'sport-plansave') {
+      const p = X.progs.find(x => x.id === plan.id); t.disabled = true;
+      api('saveProgramme', { id: p.id, nom: p.variante, thematique: p.seance, type: p.type, ordre: p.ordre, exos: plan.exos })
+        .then(reload).then(() => { plan.orig = plan.exos.map(e => e.exercice).join('|'); renderPlan(true); toast('Variante mise à jour'); })
+        .catch(() => { t.disabled = false; });
+      return true;
+    }
+    return false;
+  }
+
+  /* Pendant la séance : exercices terminés figés, les suivants se déplacent. */
+  function runStarted() { return run.phase !== 'work' || (run.setIdx || 0) > 0; }
+  function runFirst() { return run.exIdx + (runStarted() ? 1 : 0); }
+  function runStatus(i) {
+    if (i < run.exIdx) return 'done';
+    if (i === run.exIdx) return run.phase === 'end' || (run.phase === 'rest' && run.restKind === 'exo') ? 'done' : 'cur';
+    return 'todo';
+  }
+  function openRunPlan(keep) {
+    const el = $('#sport-runplan'), st = el.scrollTop, first = runFirst();
+    let h = `<button class="sport-back" data-rpclose>‹ Retour à la séance</button><h1>Déroulé</h1>
+      <p class="sport-sub">${run.exos.length} exercices · ↑ ↓ pour changer l'ordre de ceux qui restent, ✕ pour en retirer un.</p>`;
+    h += planList(run.exos, { mode: 'run', first, status: runStatus, nowLabel: first === run.exIdx ? 'Faire maintenant' : 'Faire juste après' });
+    h += addExoSelect(run.exos.map(e => e.nom), 'run');
+    el.innerHTML = h; el.classList.remove('hidden');
+    el.scrollTop = keep ? st : 0;
+  }
+  function closeRunPlan() { $('#sport-runplan').classList.add('hidden'); if (run) { renderRun(); onTick(); } }
+  function runPlanClick(e) {
+    const t = e.target.closest('button'); if (!t || !run) return;
+    if (t.hasAttribute('data-rpclose')) return closeRunPlan();
+    const first = runFirst();
+    if (t.dataset.ptog) { const i = +t.dataset.ptog.split(',')[1]; runPlanOpen[i] = !runPlanOpen[i]; return openRunPlan(true); }
+    if (t.dataset.pmv) {
+      const [, a, d] = t.dataset.pmv.split(','), i = +a, j = i + +d;
+      if (i >= first && j >= first && j < run.exos.length) { [run.exos[i], run.exos[j]] = [run.exos[j], run.exos[i]]; runPlanOpen = {}; save(); }
+      return openRunPlan(true);
+    }
+    if (t.dataset.prmx) {
+      const i = +t.dataset.prmx.split(',')[1];
+      if (i >= first && run.exos.length > 1) { run.exos.splice(i, 1); if (run.exIdx >= run.exos.length) run.exIdx = run.exos.length - 1; runPlanOpen = {}; save(); }
+      return openRunPlan(true);
+    }
+    if (t.dataset.pnow) {
+      const i = +t.dataset.pnow; if (i < first) return;
+      const [x] = run.exos.splice(i, 1); run.exos.splice(first, 0, x); runPlanOpen = {}; save();
+      toast(first === run.exIdx ? `${x.nom} : maintenant` : `${x.nom} : juste après`);
+      return openRunPlan(true);
+    }
+  }
+  function runPlanChange(e) {
+    const t = e.target; if (!run || t.dataset.addsel !== 'run' || !t.value) return;
+    run.exos.push(makeRunEx(newItem(t.value)));
+    if (run.phase === 'end') { run.exIdx = run.exos.length - 1; run.setIdx = 0; run.phase = 'work'; }
+    save(); toast(t.value + ' ajouté'); openRunPlan(true);
   }
 
   /* ---------- Moteur de séance ---------- */
@@ -834,23 +1099,23 @@
   const now = () => Date.now();
   const elapsed = () => run ? now() - run.startedAt - run.pausedTotal - (run.pauseStart ? now() - run.pauseStart : 0) : 0;
 
-  function startRun(progId) {
+  function makeRunEx(pe) {
+    const last = lastPerf(pe.exercice);
+    const series = last ? last.series.map(s => ({ reps: s.reps, poids: s.poids }))
+      : Array.from({ length: Math.max(1, num(pe.series)) }, () => ({ reps: num(pe.reps), poids: num(pe.poids) }));
+    return { nom: pe.exercice, repos: num(pe.repos_s) || defRepos(), target: last ? last.ua : null, lastTxt: last ? seriesSummary(last.series) : null, series };
+  }
+  const runMuscles = () => [...new Set(run.exos.flatMap(e => splitM((X.exByName[e.nom] || {}).muscles)))].join(',');
+  function startRun(progId, exos) {
     const p = X.progs.find(x => x.id === progId);
-    if (!p || !p.exos.length) { toast('Cette séance ne contient aucun exercice.', true); return; }
-    const muscles = new Set();
+    const list = exos || (p ? p.exos : []);
+    if (!p || !list.length) { toast('Cette séance ne contient aucun exercice.', true); return; }
     run = {
-      programme_id: p.id, thematique: p.thematique || p.nom, type: p.type,
+      programme_id: p.id, thematique: p.seance, variante: p.variante, type: p.type,
       startedAt: now(), pausedTotal: 0, pauseStart: null, exIdx: 0, setIdx: 0, phase: 'work', restEnd: null, restDur: 0,
-      exos: p.exos.map(pe => {
-        const ex = X.exByName[pe.exercice] || {};
-        splitM(ex.muscles).forEach(m => muscles.add(m));
-        const last = lastPerf(pe.exercice);
-        const series = last ? last.series.map(s => ({ reps: s.reps, poids: s.poids }))
-          : Array.from({ length: Math.max(1, num(pe.series)) }, () => ({ reps: num(pe.reps), poids: num(pe.poids) }));
-        return { nom: pe.exercice, repos: num(pe.repos_s) || num(D.reglages.repos_defaut) || 90, target: last ? last.ua : null, lastTxt: last ? seriesSummary(last.series) : null, series };
-      })
+      exos: list.map(makeRunEx)
     };
-    run.muscles = [...muscles].join(',');
+    run.muscles = runMuscles();
     save();
     closeSheet();
     playLaunch().then(() => openRun(true));
@@ -885,6 +1150,7 @@
 
   function closeRun() {
     clearInterval(tick);
+    $('#sport-runplan').classList.add('hidden');
     $('#sport-run').classList.add('hidden');
     $('#sport-clock').classList.add('hidden');
     try { wakeLock && wakeLock.release(); } catch (e) { }
@@ -901,7 +1167,7 @@
         <td><span class="sport-step"><button data-step="${k},${i},poids,-2.5">−</button><input inputmode="decimal" data-in="${k},${i},poids" value="${fmtKg(s.poids)}"><button data-step="${k},${i},poids,2.5">+</button></span></td>
         <td data-ua="${k},${i}">${fmt(uaOf(ex.nom, s.reps, s.poids))}</td></tr>`).join('')}
       <tr class="total"><td colspan="3" style="text-align:left">Total</td><td data-uatot="${k}">${fmt(exUA(ex))}</td></tr></table>
-      <div class="sport-row" style="margin-top:8px"><button class="sport-btn small" data-addset="${k}" style="flex:1">+ Série</button><button class="sport-btn small" data-rmset="${k}" style="flex:1">− Série</button></div>`;
+      <div class="sport-row" style="margin-top:8px"><button class="sport-btn small" data-addset="${k}" style="flex:1">+ Ajouter une série</button><button class="sport-btn small" data-rmset="${k}" style="flex:1">− Série</button></div>`;
   }
 
   function targetBlock(ex, k) {
@@ -913,11 +1179,17 @@
       <div class="sport-mute" style="margin-top:6px">Dernière fois : ${esc(ex.lastTxt)}</div></div>`;
   }
 
+  function nextCard(k) {
+    const nx = run.exos[k + 1];
+    if (!nx) return `<button class="sport-card sport-next" data-openplan="1"><span class="sport-mute">À suivre</span><span class="sport-thumb ph">${LOGO_FLAT}</span><b>Dernier exercice 🔥</b><span class="sport-mute">☰ Voir ou modifier le déroulé</span></button>`;
+    return `<button class="sport-card sport-next" data-openplan="1"><span class="sport-mute">À suivre</span>${thumb([nx.nom])}<b>${esc(nx.nom)}</b>
+      <span class="sport-mute">${esc(nx.lastTxt ? 'Dernière fois : ' + nx.lastTxt : seriesSummary(nx.series))}</span><span class="sport-mute">☰ Changer l'ordre</span></button>`;
+  }
   function renderRun(wait) {
     const el = $('#sport-run');
     const n = run.exos.length;
     let h = `<div class="sport-runbar"><span class="sport-mute" style="font-weight:600">${run.phase === 'end' ? 'Fin' : `Exo ${run.exIdx + 1}/${n} · Série ${curSet(run.exos[run.exIdx]) + 1}/${run.exos[run.exIdx].series.length}`}</span><span></span>
-      <button class="sport-pausebtn" id="sport-pause" aria-label="Pause">❚❚</button></div><div class="sport-runbody ${wait ? 'wait' : ''}">`;
+      <span class="sport-row" style="gap:0"><button class="sport-planbtn" id="sport-planopen" aria-label="Déroulé de la séance">☰</button><button class="sport-pausebtn" id="sport-pause" aria-label="Pause">❚❚</button></span></div><div class="sport-runbody ${wait ? 'wait' : ''}">`;
 
     if (run.phase === 'work') {
       const k = run.exIdx, ex = run.exos[k], info = X.exByName[ex.nom] || {};
@@ -929,6 +1201,7 @@
         ${info.consigne ? `<p class="sport-mute" style="font-size:14px;margin-top:4px">${esc(info.consigne)}</p>` : ''}
         ${targetBlock(ex, k)}
         <div class="sport-card">${uaTable(ex, k, si)}</div>
+        ${nextCard(k)}
         <div class="sport-fixedcta"><button class="sport-btn primary sport-finish" id="${!lastSet ? 'sport-setdone' : isLast ? 'sport-endbtn' : 'sport-done'}">${!lastSet ? `Série ${si + 1}/${ex.series.length} faite` : isLast ? 'FIN DE SÉANCE' : 'Finis !'}</button></div>`;
     } else if (run.phase === 'rest') {
       const k = run.exIdx, ex = run.exos[k], next = run.exos[k + 1];
@@ -939,6 +1212,7 @@
         <div class="sport-card"><h3>${esc(ex.nom)} — ce que tu as vraiment fait</h3>${uaTable(ex, k, between ? si + 1 : ex.series.length)}</div>
         ${targetBlock(ex, k)}
         ${between && ns ? `<div class="sport-card"><span class="sport-mute">À suivre</span><div style="font-weight:700;font-size:17px">Série ${si + 2}/${ex.series.length}</div><div class="sport-mute">${ns.reps} × ${fmtKg(ns.poids)} kg</div></div>` : ''}
+        ${!between ? `<button class="sport-btn small sport-moreset" id="sport-moreset">+ Une série de plus sur ${esc(ex.nom)}</button>` : ''}
         ${!between && next ? `<div class="sport-card"><span class="sport-mute">À suivre</span><div style="font-weight:700;font-size:17px">${esc(next.nom)}</div><div class="sport-mute">${next.lastTxt ? 'Dernière fois : ' + esc(next.lastTxt) : seriesSummary(next.series)}</div></div>` : ''}
         <div class="sport-fixedcta"><button class="sport-btn primary sport-finish" id="${between ? 'sport-nextset' : 'sport-next'}">${between ? 'Série suivante' : 'Reprendre'}</button></div>`;
     } else if (run.phase === 'end') {
@@ -997,6 +1271,12 @@
     const t = e.target.closest('button');
     if (!t || !run) return;
     if (t.id === 'sport-pause') { run.pauseStart = now(); save(); renderRun(); return; }
+    if (t.id === 'sport-planopen' || t.dataset.openplan) { runPlanOpen = {}; openRunPlan(); return; }
+    if (t.id === 'sport-moreset') {
+      const ex = run.exos[run.exIdx], l = ex.series[ex.series.length - 1] || { reps: 10, poids: 0 };
+      ex.series.push({ reps: l.reps, poids: l.poids }); run.setIdx = ex.series.length - 1; run.phase = 'work'; run.restEnd = null;
+      save(); renderRun(); toast('Série ajoutée'); return;
+    }
     if (t.id === 'sport-unpause') {
       const d = now() - run.pauseStart;
       run.pausedTotal += d; if (run.restEnd) run.restEnd += d; run.pauseStart = null; save(); renderRun(); onTick(); return;
@@ -1031,7 +1311,7 @@
     btn.disabled = true; btn.textContent = 'Enregistrement…';
     const payload = {
       programme_id: run.programme_id, thematique: run.thematique, type: run.type, accompagne: !!run.accompagne,
-      duree_min: Math.round(elapsed() / 60000), note: run.note == null ? 7 : run.note, commentaire: run.commentaire || '', muscles: run.muscles,
+      duree_min: Math.round(elapsed() / 60000), note: run.note == null ? 7 : run.note, commentaire: run.commentaire || '', muscles: runMuscles(),
       exos: run.exos.map(e => ({ nom: e.nom, series: e.series.map(s => ({ reps: num(s.reps), poids: num(s.poids), ua: uaOf(e.nom, s.reps, s.poids) })) }))
     };
     try {
@@ -1057,13 +1337,18 @@
      ===================================================================== */
   function renderProg() {
     const el = $('#sport-pg-prog');
-    let h = `<h1>Programme</h1><p class="sport-sub">L'ordre définit la rotation du bouton GO.</p><h2>Mes séances</h2>`;
-    X.progs.forEach(p => {
-      const muscles = new Set(); p.exos.forEach(e => splitM((X.exByName[e.exercice] || {}).muscles).forEach(m => muscles.add(m)));
-      h += `<button class="sport-card sport-seance" data-editprog="${esc(p.id)}" style="display:block!important">
-        <div class="sport-row sport-between"><span class="t">${num(p.ordre)}. ${esc(p.nom)}</span><span class="sport-badge">${p.type === 'longue' ? 'Longue 1h15–1h35' : 'Rapide 45 min'}</span></div>
-        <div class="sport-mute" style="margin:4px 0 8px">${p.exos.map(e => `${esc(e.exercice)} (${e.series}×${e.reps})`).join(' · ')}</div>
-        <div class="sport-row sport-wrap">${[...muscles].map(m => `<span class="sport-chip">${esc(MUSCLES[m] || m)}</span>`).join('')}</div>${strip(p.exos.map(e => e.exercice))}</button>`;
+    let h = `<h1>Programme</h1><p class="sport-sub">Une séance = un groupe musculaire, avec une ou plusieurs variantes (ex. avec ou sans développé couché). Le bouton GO enchaîne les séances numérotées dans cet ordre.</p><h2>Mes séances</h2>`;
+    X.groups.forEach((g, gi) => {
+      const muscles = new Set(); g.variants.forEach(p => p.exos.forEach(e => splitM((X.exByName[e.exercice] || {}).muscles).forEach(m => muscles.add(m))));
+      const nRot = X.groups.filter(x => !x.hors).length;
+      h += `<div class="sport-card"><div class="sport-row sport-between"><span style="font-weight:800;font-size:18px">${g.hors ? '' : gi + 1 + '. '}${esc(g.nom)}</span>
+        ${g.hors ? '<span class="sport-badge">Hors rotation GO</span>' : `<span class="sport-icons sport-row"><button data-gmv="${gi},-1" ${gi === 0 ? 'disabled' : ''} aria-label="Monter">↑</button><button data-gmv="${gi},1" ${gi === nRot - 1 ? 'disabled' : ''} aria-label="Descendre">↓</button></span>`}</div>
+        <div class="sport-row sport-wrap" style="margin:8px 0 0">${[...muscles].map(m => `<span class="sport-chip">${esc(MUSCLES[m] || m)}</span>`).join('')}</div>`;
+      g.variants.forEach(p => {
+        h += `<button class="sport-varbtn" data-editprog="${esc(p.id)}"><span><b>${esc(p.variante)}</b><span class="sport-mute">${p.exos.map(e => `${esc(e.exercice)} (${e.series}×${e.reps})`).join(' · ')}</span></span><span class="sport-badge">${p.type === 'longue' ? 'Longue' : 'Rapide'} ›</span></button>`;
+      });
+      h += `<div class="sport-row" style="margin-top:8px"><button class="sport-btn small" data-newvar="${esc(g.variants[0].id)}" style="flex:2">+ Variante</button>
+        <button class="sport-btn small" data-grot="${gi}" style="flex:3">${g.hors ? '↺ Remettre dans la rotation GO' : 'Sortir de la rotation GO'}</button></div></div>`;
     });
     h += `<button class="sport-btn primary" data-editprog="">+ Nouvelle séance</button>
       <h2 style="margin-top:30px">Bibliothèque d'exercices</h2><p class="sport-sub">Rangés par groupe musculaire. Touche un exercice pour le modifier ou ajouter une photo.</p>`;
@@ -1102,23 +1387,51 @@
   }
 
   let editP = null;
-  function openProgEditor(id) {
-    const p = X.progs.find(x => x.id === id);
-    editP = p ? { id: p.id, nom: p.nom, thematique: p.thematique, type: p.type || 'rapide', ordre: p.ordre, exos: p.exos.map(e => ({ ...e })) }
-      : { id: '', nom: '', thematique: '', type: 'rapide', ordre: X.progs.length + 1, exos: [] };
+  function openProgEditor(id, fromId) {
+    const p = X.progs.find(x => x.id === id), base = X.progs.find(x => x.id === fromId);
+    editP = p ? { id: p.id, nom: p.variante, thematique: p.seance, type: p.type || 'rapide', ordre: p.ordre, exos: p.exos.map(e => ({ ...e })) }
+      : base ? { id: '', nom: '', thematique: base.seance, type: base.type || 'rapide', ordre: base.ordre, exos: base.exos.map(e => ({ ...e })) }
+      : { id: '', nom: 'Classique', thematique: '', type: 'rapide', ordre: 0, exos: [] };
     renderProgEditor();
   }
+  /** Renumérote la rotation (1, 2, 3…) ; les séances hors rotation ont l'ordre -1. */
+  async function saveGroupOrder(rot, hors) {
+    const want = new Map();
+    rot.forEach((g, i) => g.variants.forEach(p => want.set(p, i + 1)));
+    hors.forEach(g => g.variants.forEach(p => want.set(p, -1)));
+    for (const [p, o] of want) if (num(p.ordre) !== o)
+      await api('saveProgramme', { id: p.id, nom: p.variante, thematique: p.seance, type: p.type, ordre: o, exos: p.exos });
+    await reload();
+  }
+  async function moveGroup(gi, d) {
+    const rot = X.groups.filter(g => !g.hors), j = gi + d; if (j < 0 || j >= rot.length) return;
+    [rot[gi], rot[j]] = [rot[j], rot[gi]];
+    toast('Enregistrement de l\'ordre…');
+    await saveGroupOrder(rot, X.groups.filter(g => g.hors)); toast('Ordre des séances enregistré');
+  }
+  async function toggleRotation(gi) {
+    const g = X.groups[gi]; if (!g) return;
+    const rot = X.groups.filter(x => !x.hors && x !== g), hors = X.groups.filter(x => x.hors && x !== g);
+    if (g.hors) rot.push(g); else hors.push(g);
+    toast('Enregistrement…');
+    await saveGroupOrder(rot, hors); toast(g.hors ? `${g.nom} revient dans la rotation GO` : `${g.nom} sort de la rotation GO`);
+  }
   function renderProgEditor() {
-    const opts = sel => D.exercices.slice().sort((a, b) => a.nom.localeCompare(b.nom)).map(e => `<option ${e.nom === sel ? 'selected' : ''}>${esc(e.nom)}</option>`).join('');
-    let h = `<button class="sport-back" data-close>‹ Retour</button><h1>${editP.id ? 'Modifier la séance' : 'Nouvelle séance'}</h1>
-      <label class="sport-lbl">Nom</label><input data-pf="nom" value="${esc(editP.nom)}" placeholder="ex. Pecs + Triceps">
-      <label class="sport-lbl">Thématique (groupes musculaires)</label><input data-pf="thematique" value="${esc(editP.thematique)}" placeholder="ex. Pecs + Triceps">
+    // Un exercice ne peut apparaître qu'une fois dans une variante : les autres lignes ne le proposent plus.
+    const opts = (sel, i) => {
+      const lib = D.exercices.filter(e => e.nom === sel || !editP.exos.some((x, j) => j !== i && x.exercice === e.nom)).sort((a, b) => a.nom.localeCompare(b.nom));
+      if (sel && !lib.some(e => e.nom === sel)) lib.unshift({ nom: sel });
+      return lib.map(e => `<option ${e.nom === sel ? 'selected' : ''}>${esc(e.nom)}</option>`).join('');
+    };
+    let h = `<button class="sport-back" data-close>‹ Retour</button><h1>${editP.id ? 'Modifier la variante' : editP.thematique ? 'Nouvelle variante' : 'Nouvelle séance'}</h1>
+      <label class="sport-lbl">Séance (groupe musculaire)</label><input data-pf="thematique" list="sport-seances" value="${esc(editP.thematique)}" placeholder="ex. Pecs + Triceps">
+      <datalist id="sport-seances">${X.groups.map(g => `<option value="${esc(g.nom)}">`).join('')}</datalist>
+      <label class="sport-lbl">Variante</label><input data-pf="nom" value="${esc(editP.nom)}" placeholder="ex. Classique, Avec DC, Force…">
       <label class="sport-lbl">Type</label>
       <div class="sport-seg"><button data-ptype="rapide" class="${editP.type !== 'longue' ? 'on' : ''}">Rapide (45 min)</button><button data-ptype="longue" class="${editP.type === 'longue' ? 'on' : ''}">Longue (1h15–1h35)</button></div>
-      <label class="sport-lbl">Position dans la rotation GO</label><input data-pf="ordre" inputmode="numeric" value="${esc(editP.ordre)}">
       <h2>Exercices</h2>`;
     editP.exos.forEach((e, i) => {
-      h += `<div class="sport-card"><div class="sport-exrow"><select data-pe="${i},exercice">${opts(e.exercice)}</select>
+      h += `<div class="sport-card"><div class="sport-exrow"><select data-pe="${i},exercice">${opts(e.exercice, i)}</select>
         <span class="sport-row sport-icons"><button data-pmove="${i},-1">↑</button><button data-pmove="${i},1">↓</button><button data-prm="${i}">✕</button></span></div>
         <div class="sport-mini"><div><label>Séries</label><input inputmode="numeric" data-pe="${i},series" value="${esc(e.series)}"></div>
         <div><label>Reps</label><input inputmode="numeric" data-pe="${i},reps" value="${esc(e.reps)}"></div>
@@ -1127,7 +1440,8 @@
     });
     h += `<button class="sport-btn small" id="sport-padd">+ Ajouter un exercice</button>
       <button class="sport-btn primary" id="sport-psave" style="margin-top:18px">Enregistrer</button>
-      ${editP.id ? `<button class="sport-btn danger small" id="sport-pdel" style="margin-top:10px">Supprimer cette séance</button>` : ''}`;
+      ${editP.id ? `<button class="sport-btn small" id="sport-pdup" style="margin-top:10px">Créer une variante à partir de celle-ci</button>
+      <button class="sport-btn danger small" id="sport-pdel" style="margin-top:10px">Supprimer cette variante</button>` : ''}`;
     openSheet(h);
   }
 
@@ -1185,6 +1499,9 @@
     if (!t) return;
     if (t.hasAttribute('data-close')) return closeSheet();
     if (t.dataset.start) return startRun(t.dataset.start);
+    if (planClick(t)) return;
+    if (t.dataset.exo) return openExo(t.dataset.exo);
+    if (t.id === 'sport-pdup') return openProgEditor('', editP.id);
     if (t.dataset.del) {
       if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Appuie encore pour confirmer'; return; }
       await api('deleteSeance', t.dataset.del); closeSheet(); await reload(); toast('Séance supprimée'); return;
@@ -1193,10 +1510,26 @@
     if (t.dataset.ptype) { editP.type = t.dataset.ptype; return renderProgEditor(); }
     if (t.dataset.pmove) { const [i, d] = t.dataset.pmove.split(',').map(Number); const j = i + d; if (j < 0 || j >= editP.exos.length) return; [editP.exos[i], editP.exos[j]] = [editP.exos[j], editP.exos[i]]; return renderProgEditor(); }
     if (t.dataset.prm) { editP.exos.splice(+t.dataset.prm, 1); return renderProgEditor(); }
-    if (t.id === 'sport-padd') { editP.exos.push({ exercice: (D.exercices[0] || {}).nom || '', series: 4, reps: 12, poids: 0, repos_s: num(D.reglages.repos_defaut) || 90 }); return renderProgEditor(); }
+    if (t.id === 'sport-padd') {
+      const libre = D.exercices.find(e => !editP.exos.some(x => x.exercice === e.nom));
+      if (!libre) return toast('Tous les exercices de la bibliothèque sont déjà dans cette variante', true);
+      editP.exos.push({ exercice: libre.nom, series: 4, reps: 12, poids: 0, repos_s: defRepos() }); return renderProgEditor();
+    }
     if (t.id === 'sport-psave') {
-      if (!editP.nom) return toast('Donne un nom à la séance', true);
-      t.disabled = true; await api('saveProgramme', { ...editP, thematique: editP.thematique || editP.nom }); closeSheet(); await reload(); toast('Séance enregistrée'); return;
+      const seance = String(editP.thematique || '').trim(), variante = String(editP.nom || '').trim();
+      if (!seance) return toast('Indique la séance (ex. Pecs + Triceps)', true);
+      if (!variante) return toast('Donne un nom à la variante (ex. Classique)', true);
+      const noms = editP.exos.map(e => e.exercice);
+      if (!noms.length) return toast('Ajoute au moins un exercice', true);
+      if (new Set(noms).size !== noms.length) return toast('Un exercice est en double dans cette variante', true);
+      const twin = X.progs.find(p => p.id !== editP.id && gk(p.seance) === gk(seance) && gk(p.variante) === gk(variante));
+      if (twin) return toast(`La variante « ${twin.variante} » existe déjà dans ${twin.seance}`, true);
+      const same = X.progs.find(p => p.id !== editP.id && gk(p.seance) === gk(seance) && p.exos.map(e => e.exercice).join('|') === noms.join('|'));
+      if (same) return toast(`Doublon : « ${same.variante} » a déjà exactement ces exercices`, true);
+      const grp = X.groups.find(g => g.key === gk(seance));
+      t.disabled = true;
+      await api('saveProgramme', { ...editP, nom: variante, thematique: grp ? grp.nom : seance, ordre: grp ? grp.ordre : X.groups.filter(g => !g.hors).length + 1 });
+      closeSheet(); await reload(); toast('Variante enregistrée'); return;
     }
     if (t.id === 'sport-pdel') {
       if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Appuie encore pour confirmer'; return; }
@@ -1226,6 +1559,8 @@
     if (t.dataset.pf) editP[t.dataset.pf] = t.value;
     if (t.dataset.pe) { const [i, f] = t.dataset.pe.split(','); editP.exos[i][f] = f === 'exercice' ? t.value : num(t.value); }
     if (t.dataset.ef) { editE[t.dataset.ef] = t.value; if (t.id === 'sport-imgurl') $('#sport-imgprev').innerHTML = imgPrev(); }
+    if (t.dataset.pe && t.dataset.pe.endsWith(',exercice') && e.type === 'change') renderProgEditor();
+    if (t.dataset.addsel === 'plan' && e.type === 'change' && t.value && plan) { plan.exos.push(newItem(t.value)); planOpen = {}; renderPlan(true); toast(t.value + ' ajouté'); }
     if (t.id === 'sport-imgfile' && e.type === 'change' && t.files && t.files[0]) {
       $('#sport-imgprev').innerHTML = '<div class="prev empty">Préparation…</div>';
       fileToDataUrl(t.files[0]).then(u => { editE.image_url = u; $('#sport-imgprev').innerHTML = imgPrev(); $('#sport-imgurl').value = ''; })
@@ -1335,13 +1670,15 @@
     $('#sport-pg-home').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.filter) { homeFilter = b.dataset.filter; renderHome(); }
+      if (b.dataset.exf) { exoFilter = b.dataset.exf; renderHome(); }
+      if (b.dataset.exo) openExo(b.dataset.exo);
       if (b.dataset.wk !== undefined) { const v = +b.dataset.wk; weekOffset = v === 0 ? 0 : weekOffset + v; selDay = null; renderWeek(); }
       if (b.dataset.day) { selDay = b.dataset.day; renderWeek(); }
       if (b.dataset.seance) openSeance(b.dataset.seance);
     });
     $('#sport-pg-start').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.id === 'sport-go') { const p = nextProgramme(); if (p) startRun(p.id); }
+      if (b.id === 'sport-go') { const p = nextProgramme(); if (p) openPlan(p.id); }
       if (b.id === 'sport-pick') openPicker();
       if (b.id === 'sport-resume') { run = store.get('sportRun'); openRun(false); }
       if (b.id === 'sport-abandon-start') {
@@ -1352,6 +1689,9 @@
     $('#sport-pg-prog').addEventListener('click', async e => {
       const b = e.target.closest('button'); if (!b) return;
       if (b.dataset.editprog !== undefined) openProgEditor(b.dataset.editprog);
+      if (b.dataset.newvar) openProgEditor('', b.dataset.newvar);
+      if (b.dataset.gmv) { const [i, d] = b.dataset.gmv.split(',').map(Number); moveGroup(i, d); }
+      if (b.dataset.grot) toggleRotation(+b.dataset.grot);
       if (b.dataset.editex !== undefined) openExEditor(b.dataset.editex);
       if (b.dataset.newex !== undefined) openExEditor('', b.dataset.newex);
       if (b.id === 'sport-savereg') {
@@ -1368,6 +1708,8 @@
     $('#sport-sheet').addEventListener('change', sheetInput);
     $('#sport-run').addEventListener('click', runClick);
     $('#sport-run').addEventListener('input', runInput);
+    $('#sport-runplan').addEventListener('click', runPlanClick);
+    $('#sport-runplan').addEventListener('change', runPlanChange);
     document.addEventListener('visibilitychange', () => { if (!document.hidden && run) { keepAwake(); onTick(); } });
 
     try { await reload(); } catch (e) { $('#sport-loading').innerHTML = '<p>Impossible de charger les données.<br>Recharge la page.</p>'; return; }
